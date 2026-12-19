@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Trust Trend — Who Tests the Testers?</title>
+<style>
+  :root { --navy:#0f2040; --teal:#0e7c7b; --amber:#f2a93b; --ink:#1c2733;
+           --muted:#5a6b7a; --line:#dbe4ec; --bg:#f6f9fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+          color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:2.2rem 1.2rem; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 1.2rem; }
+  header .wrap { padding:0; }
+  h1 { margin:0 0 .4rem; font-size:1.7rem; line-height:1.25; }
+  .sub { color:#c7d6e6; margin:0; }
+  .scorecard { display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap;
+                background:#fff; border:1px solid var(--line); border-radius:14px;
+                padding:1.2rem 1.4rem; margin:-1.4rem auto 1.2rem;
+                box-shadow:0 6px 24px rgba(15,32,64,.10); position:relative; }
+  .score { font-size:3rem; font-weight:800; color:var(--navy); line-height:1; }
+  .score small { font-size:1.1rem; color:var(--muted); font-weight:600; }
+  .band { display:inline-block; padding:.25rem .8rem; border-radius:999px;
+           font-weight:700; color:#fff; }
+  .band.fragile { background:#c0392b; } .band.risky { background:var(--amber); color:#3a2a05; }
+  .band.trustworthy { background:var(--teal); }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px;
+             padding:1.1rem 1.4rem; margin:1.2rem auto; }
+  h2 { color:var(--navy); margin:.2rem 0 .7rem; font-size:1.2rem; }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th,td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.num,th.num { text-align:right; }
+  code { background:#eef4f8; padding:.08rem .35rem; border-radius:5px; font-size:.88em; }
+  .muted { color:var(--muted); }
+  footer { text-align:center; color:var(--muted); padding:1rem 1.2rem 2.2rem; font-size:.92rem; }
+  footer a { color:var(--teal); }
+  @media print { body { background:#fff; } section,.scorecard { box-shadow:none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Are your tests getting more trustworthy?</h1>
+  <p class="sub">Who Tests the Testers? — trust score trend for your suite.</p>
+</div></header>
+<div class="wrap">
+
+  <div class="scorecard">
+    <div class="score">52<small>/100</small></div>
+    <div style="flex:1;min-width:240px">
+      <span class="band risky">🟠 Risky</span>
+      <p style="margin:.5rem 0 0">Mostly fine, with blind spots. There is real protection in places, but bugs can slip through the gaps below.</p>
+      <p class="muted" style="margin:.3rem 0 0">📈 Up 38 points since last scan.
+      2 scan(s) recorded.</p>
+    </div>
+  </div>
+  <section>
+    <h2>Trust score over time</h2>
+    <svg viewBox="0 0 880 320" role="img" aria-label="Trust score over time" style="width:100%;height:auto;display:block"><rect x="48" y="16.0" width="816" height="67.0" fill="#e3f2f1"/><text x="858" y="32.0" text-anchor="end" font-size="12" fill="#5a6b7a">Trustworthy</text><rect x="48" y="83.0" width="816" height="93.8" fill="#fdf0da"/><text x="858" y="99.0" text-anchor="end" font-size="12" fill="#5a6b7a">Risky</text><rect x="48" y="176.8" width="816" height="107.2" fill="#fbe7e4"/><text x="858" y="192.8" text-anchor="end" font-size="12" fill="#5a6b7a">Fragile</text><line x1="48" y1="284.0" x2="864" y2="284.0" stroke="#c9d6e2" stroke-dasharray="3 4"/><text x="40" y="288.0" text-anchor="end" font-size="12" fill="#5a6b7a">0</text><line x1="48" y1="176.8" x2="864" y2="176.8" stroke="#c9d6e2" stroke-dasharray="3 4"/><text x="40" y="180.8" text-anchor="end" font-size="12" fill="#5a6b7a">40</text><line x1="48" y1="83.0" x2="864" y2="83.0" stroke="#c9d6e2" stroke-dasharray="3 4"/><text x="40" y="87.0" text-anchor="end" font-size="12" fill="#5a6b7a">75</text><line x1="48" y1="16.0" x2="864" y2="16.0" stroke="#c9d6e2" stroke-dasharray="3 4"/><text x="40" y="20.0" text-anchor="end" font-size="12" fill="#5a6b7a">100</text><polyline points="48.0,246.5 864.0,144.6" fill="none" stroke="#0f2040" stroke-width="2.5" stroke-linejoin="round"/><circle cx="48.0" cy="246.5" r="4.5" fill="#0e7c7b" stroke="#fff" stroke-width="1.5"><title>2026-12-19: 14/100</title></circle><circle cx="864.0" cy="144.6" r="4.5" fill="#0e7c7b" stroke="#fff" stroke-width="1.5"><title>2026-12-19: 52/100</title></circle><text x="48.0" y="310" text-anchor="start" font-size="12" fill="#5a6b7a">2026-12-19</text><text x="864.0" y="310" text-anchor="end" font-size="12" fill="#5a6b7a">2026-12-19</text></svg>
+    
+  </section>
+  <section><h2>Fix these first (latest scan)</h2><ol><li>1 test(s) check nothing at all</li><li>4 test(s) only check that things exist</li><li>2 hard sleep(s) (waitForTimeout / cy.wait / time.sleep)</li><li>1 skipped test(s)</li><li>1 check(s) commented out</li></ol></section>
+  <section>
+    <h2>Recent scans</h2>
+    <table>
+      <tr><th>Date</th><th class="num">Score</th><th>Band</th>
+      <th class="num">Tests</th><th class="num">Weak checks</th>
+      <th class="num">Sleeps</th></tr>
+      <tr><td>2026-12-19</td><td class='num'>52</td><td>Risky</td><td class='num'>13</td><td class='num'>5</td><td class='num'>2</td></tr><tr><td>2026-12-19</td><td class='num'>14</td><td>Fragile</td><td class='num'>4</td><td class='num'>3</td><td class='num'>0</td></tr>
+    </table>
+  </section>
+</div>
+<footer>Generated by Who Tests the Testers — ankitmistri.com · <a href="https://ankitmistri.com">ankitmistri.com</a></footer>
+</body>
+</html>

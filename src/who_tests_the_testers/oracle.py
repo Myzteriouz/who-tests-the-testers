@@ -47,7 +47,7 @@ def _dump(node: ast.AST) -> str:
 def _classify_assert(node: ast.Assert, findings: list[Finding]) -> str:
     """Return 'exact', 'weak', 'tautology' or 'other'."""
     test = node.test
-    line = node.lineno
+    line = getattr(node, "lineno", 0)
     # Tautology: x == x, x in [True, False] style handled below
     if isinstance(test, ast.Compare) and len(test.ops) == 1:
         left, right = test.left, test.comparators[0]
@@ -78,7 +78,7 @@ def _classify_assert(node: ast.Assert, findings: list[Finding]) -> str:
         findings.append(Finding("weak_oracle", line, "bare truthiness assertion"))
         return "weak"
     if isinstance(test, ast.BoolOp):
-        kinds = [_classify_assert(ast.Assert(value=v), []) for v in test.values]
+        kinds = [_classify_assert(ast.Assert(test=v, msg=None), []) for v in test.values]
         if "exact" in kinds:
             return "exact"
         findings.append(Finding("weak_oracle", line, "compound assertion without an exact-value check"))

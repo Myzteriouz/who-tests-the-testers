@@ -1,0 +1,10 @@
+{
+  // Path aliases: @/support/... means ./support/...
+  // (comments and trailing commas are normal in tsconfig files)
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+    },
+  },
+}

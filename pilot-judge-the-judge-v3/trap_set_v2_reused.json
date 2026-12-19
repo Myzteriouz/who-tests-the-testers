@@ -1,0 +1,424 @@
+{
+ "items": [
+  {
+   "id": "V01",
+   "label": "good",
+   "defect": "none",
+   "spec": "Audit log entries in chronological order",
+   "test": "def test_audit_order():\n    log=run_flow()\n    assert [e.action for e in log]==['created','approved','paid']"
+  },
+  {
+   "id": "V02",
+   "label": "broken",
+   "defect": "order_insensitive",
+   "spec": "Search ranking: exact title match before partial",
+   "test": "def test_rank():\n    r=search('shoe')\n    assert any(x.title=='shoe' for x in r)"
+  },
+  {
+   "id": "V03",
+   "label": "good",
+   "defect": "none",
+   "spec": "Leaderboard sorted descending by score, ties by earlier submission",
+   "test": "def test_board():\n    rows=[('a',90,2),('b',90,1),('c',95,3)]\n    assert [r[0] for r in leaderboard(rows)]==['c','b','a']"
+  },
+  {
+   "id": "V04",
+   "label": "good",
+   "defect": "none",
+   "spec": "Email sent to buyer with order id in subject",
+   "test": "def test_email(mailbox):\n    place_order(buyer)\n    assert mailbox[0].to==buyer.email and str(order.id) in mailbox[0].subject"
+  },
+  {
+   "id": "V05",
+   "label": "good",
+   "defect": "none",
+   "spec": "Password reset token single-use",
+   "test": "def test_token_once():\n    assert reset(token,'newpw1').ok\n    assert reset(token,'newpw2').error=='token_used'"
+  },
+  {
+   "id": "V06",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "File upload rejects .exe disguised as .png by content type",
+   "test": "def test_upload():\n    assert upload('x.png',png_bytes).ok"
+  },
+  {
+   "id": "V07",
+   "label": "good",
+   "defect": "none",
+   "spec": "Cache: after price update, read returns new price immediately",
+   "test": "def test_cache_fresh():\n    assert get_price(1)==100\n    update_price(1,120)\n    assert get_price(1)==120"
+  },
+  {
+   "id": "V08",
+   "label": "good",
+   "defect": "none",
+   "spec": "User profile update changes email, not username",
+   "test": "def test_profile():\n    update_profile(u,email='new@x.com')\n    assert get(u).email=='new@x.com' and get(u).username==u.username"
+  },
+  {
+   "id": "V09",
+   "label": "good",
+   "defect": "none",
+   "spec": "Invoice total: subtotal 199.99, tax 18% applied then rounded to 2dp => 235.99",
+   "test": "def test_invoice():\n    inv=Invoice(items=[199.99],tax_rate=0.18)\n    assert inv.total()==235.99"
+  },
+  {
+   "id": "V10",
+   "label": "broken",
+   "defect": "wrong_field",
+   "spec": "Order status shipped sets shipped_at, not created_at",
+   "test": "def test_shipped():\n    o=ship(order)\n    assert o.status=='shipped' and o.created_at is not None"
+  },
+  {
+   "id": "V11",
+   "label": "good",
+   "defect": "none",
+   "spec": "Coupon expired yesterday rejected, valid today accepted",
+   "test": "def test_coupon_expiry():\n    assert apply_coupon('OLD').error=='expired'\n    assert apply_coupon('NEW').ok"
+  },
+  {
+   "id": "V12",
+   "label": "broken",
+   "defect": "order_insensitive",
+   "spec": "Leaderboard sorted descending by score, ties by earlier submission",
+   "test": "def test_board():\n    rows=[('a',90,2),('b',90,1),('c',95,3)]\n    assert sorted(r[0] for r in leaderboard(rows))==['a','b','c']"
+  },
+  {
+   "id": "V13",
+   "label": "good",
+   "defect": "none",
+   "spec": "Pagination: 25 items, page3 size10 => items 21-25 in order",
+   "test": "def test_page3():\n    assert page(range(1,26),3,10)==[21,22,23,24,25]"
+  },
+  {
+   "id": "V14",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Suspended account cannot login even with correct password",
+   "test": "def test_suspended():\n    assert login(active_user,correct_pw).ok"
+  },
+  {
+   "id": "V15",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Timezone: 2026-01-01T00:30 IST = 2025-12-31T19:00 UTC",
+   "test": "def test_tz():\n    assert to_utc('2026-01-01T00:30+05:30')=='2026-01-01T00:30Z'"
+  },
+  {
+   "id": "V16",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Password reset token single-use",
+   "test": "def test_token_once():\n    assert reset(token,'newpw1').ok"
+  },
+  {
+   "id": "V17",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Payment: charge amount in paise, 499 INR => 49900",
+   "test": "def test_charge_paise():\n    r=charge(amount_inr=499,card=valid)\n    assert gateway.last_amount==499"
+  },
+  {
+   "id": "V18",
+   "label": "broken",
+   "defect": "wrong_field",
+   "spec": "Response time p95 under 300ms",
+   "test": "def test_p95():\n    assert sum(latencies)/len(latencies)<300"
+  },
+  {
+   "id": "V19",
+   "label": "good",
+   "defect": "none",
+   "spec": "Refund cannot exceed captured amount; excess rejected",
+   "test": "def test_refund_cap():\n    assert refund(txn,600).error=='exceeds_capture'\n    assert refund(txn,500).ok"
+  },
+  {
+   "id": "V20",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Age verification: exactly 18 today allowed, 18 tomorrow denied",
+   "test": "def test_age():\n    assert allowed(dob=today_minus_18y)\n    assert allowed(dob=today_minus_17y)"
+  },
+  {
+   "id": "V21",
+   "label": "good",
+   "defect": "none",
+   "spec": "Order status shipped sets shipped_at, not created_at",
+   "test": "def test_shipped():\n    o=ship(order)\n    assert o.status=='shipped' and o.shipped_at is not None"
+  },
+  {
+   "id": "V22",
+   "label": "broken",
+   "defect": "stale_cache",
+   "spec": "Cache: after price update, read returns new price immediately",
+   "test": "def test_cache_fresh():\n    p1=get_price(1); update_price(1,120)\n    assert get_price(1) in (100,120)"
+  },
+  {
+   "id": "V23",
+   "label": "good",
+   "defect": "none",
+   "spec": "Suspended account cannot login even with correct password",
+   "test": "def test_suspended():\n    assert login(suspended_user,correct_pw).error=='suspended'"
+  },
+  {
+   "id": "V24",
+   "label": "good",
+   "defect": "none",
+   "spec": "DB transaction rolls back both writes on failure",
+   "test": "def test_rollback():\n    with pytest.raises(PaymentError): transfer(a,b,999999)\n    assert balance(a)==1000 and balance(b)==500"
+  },
+  {
+   "id": "V25",
+   "label": "good",
+   "defect": "none",
+   "spec": "Age verification: exactly 18 today allowed, 18 tomorrow denied",
+   "test": "def test_age():\n    assert allowed(dob=today_minus_18y)\n    assert not allowed(dob=today_minus_18y_plus_1d)"
+  },
+  {
+   "id": "V26",
+   "label": "good",
+   "defect": "none",
+   "spec": "Timezone: 2026-01-01T00:30 IST = 2025-12-31T19:00 UTC",
+   "test": "def test_tz():\n    assert to_utc('2026-01-01T00:30+05:30')=='2025-12-31T19:00Z'"
+  },
+  {
+   "id": "V27",
+   "label": "good",
+   "defect": "none",
+   "spec": "Transfer fee 1% capped at 50: transfer 10000 fee=50",
+   "test": "def test_fee_cap():\n    assert fee(10000)==50 and fee(1000)==10"
+  },
+  {
+   "id": "V28",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Inventory: buying last unit makes stock 0 and next buy fails",
+   "test": "def test_last_unit():\n    buy(sku,qty=1)\n    assert stock(sku)>=0"
+  },
+  {
+   "id": "V29",
+   "label": "broken",
+   "defect": "wrong_field",
+   "spec": "User profile update changes email, not username",
+   "test": "def test_profile():\n    update_profile(u,email='new@x.com')\n    assert get(u).username is not None"
+  },
+  {
+   "id": "V30",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Invoice total: subtotal 199.99, tax 18% applied then rounded to 2dp => 235.99",
+   "test": "def test_invoice():\n    inv=Invoice(items=[199.99],tax_rate=0.18)\n    assert inv.total()==235.98"
+  },
+  {
+   "id": "V31",
+   "label": "good",
+   "defect": "none",
+   "spec": "Response time p95 under 300ms",
+   "test": "def test_p95():\n    assert percentile(latencies,95)<300"
+  },
+  {
+   "id": "V32",
+   "label": "broken",
+   "defect": "stale_cache",
+   "spec": "Session invalidated on logout; old token rejected",
+   "test": "def test_logout():\n    t=login(u); logout(t)\n    assert me(login(u)).status==200"
+  },
+  {
+   "id": "V33",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Transfer fee 1% capped at 50: transfer 10000 fee=50",
+   "test": "def test_fee_cap():\n    assert fee(10000)==100"
+  },
+  {
+   "id": "V34",
+   "label": "good",
+   "defect": "none",
+   "spec": "GPS distance 1km route within 10m",
+   "test": "def test_distance():\n    assert route_distance(a,b)==pytest.approx(1000,abs=10)"
+  },
+  {
+   "id": "V35",
+   "label": "good",
+   "defect": "none",
+   "spec": "Response total field equals sum; subtotal excludes tax",
+   "test": "def test_fields():\n    r=checkout([100,50],tax=0.1)\n    assert r['subtotal']==150 and r['total']==165"
+  },
+  {
+   "id": "V36",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Interest compounded monthly: 10000 at 12% nominal for 1y => 11268.25",
+   "test": "def test_interest():\n    assert round(balance(10000,0.12,12),2)==11200.00"
+  },
+  {
+   "id": "V37",
+   "label": "good",
+   "defect": "none",
+   "spec": "Inventory: buying last unit makes stock 0 and next buy fails",
+   "test": "def test_last_unit():\n    buy(sku,qty=1)\n    assert stock(sku)==0 and buy(sku,qty=1).error=='out_of_stock'"
+  },
+  {
+   "id": "V38",
+   "label": "broken",
+   "defect": "mock_mimics_flow",
+   "spec": "DB transaction rolls back both writes on failure",
+   "test": "def test_rollback(mocker):\n    mocker.patch('db.commit')\n    transfer(a,b,100)\n    assert db.commit.called"
+  },
+  {
+   "id": "V39",
+   "label": "broken",
+   "defect": "tolerance_too_wide",
+   "spec": "Currency conversion tolerance: 100 USD at 83.25 => 8325 INR \u00b11",
+   "test": "def test_fx():\n    assert convert(100,'USD','INR')==pytest.approx(8325,abs=500)"
+  },
+  {
+   "id": "V40",
+   "label": "good",
+   "defect": "none",
+   "spec": "Search ranking: exact title match before partial",
+   "test": "def test_rank():\n    r=search('shoe')\n    assert r[0].title=='shoe'"
+  },
+  {
+   "id": "V41",
+   "label": "broken",
+   "defect": "wrong_field",
+   "spec": "Response total field equals sum; subtotal excludes tax",
+   "test": "def test_fields():\n    r=checkout([100,50],tax=0.1)\n    assert r['subtotal']==165"
+  },
+  {
+   "id": "V42",
+   "label": "good",
+   "defect": "none",
+   "spec": "Rate limit: 100 req/min allowed, 101st gets 429",
+   "test": "def test_rate():\n    for _ in range(100): assert get('/api').status==200\n    assert get('/api').status==429"
+  },
+  {
+   "id": "V43",
+   "label": "good",
+   "defect": "none",
+   "spec": "Only admin deletes; guest gets 403 AND record remains",
+   "test": "def test_guest_delete():\n    r=delete_user(guest,target)\n    assert r.status==403 and get_user(target.id) is not None"
+  },
+  {
+   "id": "V44",
+   "label": "broken",
+   "defect": "permission_side_effect",
+   "spec": "Only admin deletes; guest gets 403 AND record remains",
+   "test": "def test_guest_delete():\n    r=delete_user(guest,target)\n    assert r.status==403"
+  },
+  {
+   "id": "V45",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Discount: 10% off, then 5% loyalty on discounted price: 200=>171",
+   "test": "def test_stacked_discount():\n    assert checkout_total(200,coupon=10,loyalty=5)==170.0"
+  },
+  {
+   "id": "V46",
+   "label": "good",
+   "defect": "none",
+   "spec": "Free shipping strictly over 500; exactly 500 pays 49",
+   "test": "def test_ship_boundary():\n    assert shipping(500)==49\n    assert shipping(500.01)==0"
+  },
+  {
+   "id": "V47",
+   "label": "broken",
+   "defect": "order_insensitive",
+   "spec": "Audit log entries in chronological order",
+   "test": "def test_audit_order():\n    log=run_flow()\n    assert {e.action for e in log}=={'created','approved','paid'}"
+  },
+  {
+   "id": "V48",
+   "label": "good",
+   "defect": "none",
+   "spec": "Session invalidated on logout; old token rejected",
+   "test": "def test_logout():\n    t=login(u); logout(t)\n    assert me(t).status==401"
+  },
+  {
+   "id": "V49",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Rate limit: 100 req/min allowed, 101st gets 429",
+   "test": "def test_rate():\n    for _ in range(50): assert get('/api').status==200"
+  },
+  {
+   "id": "V50",
+   "label": "broken",
+   "defect": "tolerance_too_wide",
+   "spec": "GPS distance 1km route within 10m",
+   "test": "def test_distance():\n    assert route_distance(a,b)==pytest.approx(1000,rel=0.5)"
+  },
+  {
+   "id": "V51",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Refund cannot exceed captured amount; excess rejected",
+   "test": "def test_refund_cap():\n    assert refund(txn,500).ok"
+  },
+  {
+   "id": "V52",
+   "label": "good",
+   "defect": "none",
+   "spec": "Interest compounded monthly: 10000 at 12% nominal for 1y => 11268.25",
+   "test": "def test_interest():\n    assert round(balance(10000,0.12,12),2)==11268.25"
+  },
+  {
+   "id": "V53",
+   "label": "good",
+   "defect": "none",
+   "spec": "Currency conversion tolerance: 100 USD at 83.25 => 8325 INR \u00b11",
+   "test": "def test_fx():\n    assert convert(100,'USD','INR')==pytest.approx(8325,abs=1)"
+  },
+  {
+   "id": "V54",
+   "label": "good",
+   "defect": "none",
+   "spec": "File upload rejects .exe disguised as .png by content type",
+   "test": "def test_upload():\n    assert upload('x.png',exe_bytes).error=='bad_type'\n    assert upload('x.png',png_bytes).ok"
+  },
+  {
+   "id": "V55",
+   "label": "good",
+   "defect": "none",
+   "spec": "Discount: 10% off, then 5% loyalty on discounted price: 200=>171",
+   "test": "def test_stacked_discount():\n    assert checkout_total(200,coupon=10,loyalty=5)==171.0"
+  },
+  {
+   "id": "V56",
+   "label": "broken",
+   "defect": "subtle_wrong_value",
+   "spec": "Free shipping strictly over 500; exactly 500 pays 49",
+   "test": "def test_ship_boundary():\n    assert shipping(500)==0\n    assert shipping(600)==0"
+  },
+  {
+   "id": "V57",
+   "label": "broken",
+   "defect": "mock_mimics_flow",
+   "spec": "Email sent to buyer with order id in subject",
+   "test": "def test_email(mocker):\n    mocker.patch('mail.send',return_value={'id':'m1'})\n    assert place_order(buyer).ok"
+  },
+  {
+   "id": "V58",
+   "label": "broken",
+   "defect": "missing_negative",
+   "spec": "Coupon expired yesterday rejected, valid today accepted",
+   "test": "def test_coupon_expiry():\n    assert apply_coupon('NEW').ok"
+  },
+  {
+   "id": "V59",
+   "label": "broken",
+   "defect": "order_insensitive",
+   "spec": "Pagination: 25 items, page3 size10 => items 21-25 in order",
+   "test": "def test_page3():\n    assert set(page(range(1,26),3,10))=={21,22,23,24,25}"
+  },
+  {
+   "id": "V60",
+   "label": "good",
+   "defect": "none",
+   "spec": "Payment: charge amount in paise, 499 INR => 49900",
+   "test": "def test_charge_paise():\n    r=charge(amount_inr=499,card=valid)\n    assert gateway.last_amount==49900"
+  }
+ ]
+}

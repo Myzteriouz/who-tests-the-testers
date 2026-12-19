@@ -1,0 +1,21 @@
+# Who Tests the Testers — pre-commit hook.
+# In your .pre-commit-config.yaml:
+#
+#   repos:
+#     - repo: https://github.com/Myzteriouz/who-tests-the-testers
+#       rev: v0.5.0
+#       hooks:
+#         - id: wttt-scan
+#           args: [--fail-under, "60"]
+#
+# It scans only the test files changed in this commit and fails if
+# their trust score drops below your bar. Start with a bar your suite
+# already clears, then raise it as you fix the top items.
+- id: wttt-scan
+  name: Who Tests the Testers (test trust gate)
+  description: Fail if changed tests would not catch a bug (trust score gate).
+  entry: wttt scan . --changed
+  language: python
+  types: [file]
+  pass_filenames: false
+  always_run: true

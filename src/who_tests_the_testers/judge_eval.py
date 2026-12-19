@@ -9,8 +9,12 @@ from __future__ import annotations
 
 def _normalise_verdicts(verdicts) -> dict[str, str]:
     if isinstance(verdicts, dict):
-        return {str(k): str(v).upper() for k, v in verdicts.items()}
-    return {str(v["id"]): str(v["verdict"]).upper() for v in verdicts}
+        raw = {str(k): str(v).upper() for k, v in verdicts.items()}
+    else:
+        raw = {str(v["id"]): str(v["verdict"]).upper() for v in verdicts}
+    # Only real verdicts count: template placeholders such as
+    # "APPROVE or REJECT" must not inflate the judged count.
+    return {k: v for k, v in raw.items() if v in ("APPROVE", "REJECT")}
 
 
 def evaluate_judge(items: list[dict], verdicts) -> dict:

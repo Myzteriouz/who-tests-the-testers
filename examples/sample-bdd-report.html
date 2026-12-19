@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Trust Report — 52/100 Risky</title>
+<style>
+  :root { --navy:#0f2040; --teal:#0e7c7b; --amber:#f2a93b; --ink:#1c2733;
+           --muted:#5a6b7a; --line:#dbe4ec; --bg:#f6f9fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+          color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:2.2rem 1.2rem; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 1.2rem; }
+  header .wrap { padding:0; }
+  h1 { margin:0 0 .4rem; font-size:1.7rem; line-height:1.25; }
+  .sub { color:#c7d6e6; margin:0; }
+  .scorecard { display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap;
+                background:#fff; border:1px solid var(--line); border-radius:14px;
+                padding:1.2rem 1.4rem; margin:-1.4rem auto 1.2rem;
+                box-shadow:0 6px 24px rgba(15,32,64,.10); position:relative; }
+  .score { font-size:3rem; font-weight:800; color:var(--navy); line-height:1; }
+  .score small { font-size:1.1rem; color:var(--muted); font-weight:600; }
+  .band { display:inline-block; padding:.25rem .8rem; border-radius:999px;
+           font-weight:700; color:#fff; }
+  .band.fragile { background:#c0392b; } .band.risky { background:var(--amber); color:#3a2a05; }
+  .band.trustworthy { background:var(--teal); }
+  .meter { height:10px; border-radius:6px; background:linear-gradient(90deg,#c0392b 0 40%,var(--amber) 40% 75%,var(--teal) 75% 100%); position:relative; margin:.8rem 0 .2rem; }
+  .meter i { position:absolute; top:-4px; width:4px; height:18px; background:var(--navy); border-radius:2px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px;
+             padding:1.1rem 1.4rem; margin:0 auto 1.2rem; }
+  h2 { color:var(--navy); margin:.2rem 0 .7rem; font-size:1.2rem; }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th,td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.num,th.num { text-align:right; }
+  code { background:#eef4f8; padding:.08rem .35rem; border-radius:5px; font-size:.88em; }
+  .err { color:#c0392b; } .muted { color:var(--muted); }
+  footer { text-align:center; color:var(--muted); padding:1rem 1.2rem 2.2rem; font-size:.92rem; }
+  footer a { color:var(--teal); }
+  @media print { body { background:#fff; } header { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+                  section,.scorecard { box-shadow:none; break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Your tests are green. But are they actually catching bugs?</h1>
+  <p class="sub">Who Tests the Testers? — a plain-language trust report for your test suite.</p>
+</div></header>
+<div class="wrap">
+  <div class="scorecard">
+    <div class="score">52<small>/100</small></div>
+    <div style="flex:1;min-width:240px">
+      <span class="band risky">🟠 Risky</span>
+      <div class="meter"><i style="left:calc(52% - 2px)"></i></div>
+      <p style="margin:.5rem 0 0">Mostly fine, with blind spots. There is real protection in places, but bugs can slip through the gaps below.</p>
+    </div>
+  </div>
+  <section>
+    <h2>The short version</h2>
+    <p>Scanned <strong>1 file(s)</strong>,
+    <strong>4 test(s)</strong> (3 running,
+    1 skipped) with <strong>4 check(s)</strong>:
+    1 strong (exact result), 3 medium,
+    0 weak (only checks something exists).
+    Hard sleeps: 0.</p>
+    <p>Of those checks, <strong>4 came via helpers/page objects</strong> — tests that call a shared check get credit for it.</p>
+  </section>
+  
+  <section>
+    <h2>Fix these first</h2>
+    <ol><li><strong>1 test(s) check nothing at all</strong> — They run steps but never check the result, so they pass even if the feature is broken. Add at least one check of a real result (a value, a message, a saved record).<ul><li><code>features/checkout.feature:14</code></li></ul></li><li><strong>1 scenario(s) never check the outcome</strong> — These BDD scenarios set things up and click around, but have no Then step — so nothing says what &#x27;correct&#x27; looks like. They pass even if the feature does the wrong thing. Add a Then that checks a real result: this amount, this message, this record.<ul><li><code>features/checkout.feature:14</code></li></ul></li><li><strong>1 skipped test(s)</strong> — Skipped tests protect nothing. Fix them, or delete them so the gap is honest and visible.<ul><li><code>features/checkout.feature:19</code></li></ul></li><li><strong>Few checks pin down an exact expected result</strong> — Most checks would still pass if the numbers or text changed. Prefer exact values: this amount, this message, this URL.</li></ol>
+  </section>
+  
+  <section>
+    <h2>👀 Needs human eyes</h2>
+    <p>These touch money, login or data. However green they look, a
+    person should review changes here — do not let them flow through
+    on trust alone.</p>
+    <ul><li><code>features/checkout.feature</code> (score 55) — checkout</li></ul>
+  </section>
+  <section>
+    <h2>File by file</h2>
+    <table>
+      <tr><th>File</th><th>Framework</th><th class="num">Score</th><th class="num">Tests</th>
+      <th class="num">Checks</th><th class="num">Strong</th><th class="num">Weak</th>
+      <th class="num">Sleeps</th><th class="num">Skipped</th></tr>
+      <tr><td><code>features/checkout.feature</code></td><td>Cucumber</td><td class='num'>55</td><td class='num'>4</td><td class='num'>4</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>What the score means</h2>
+    <ul>
+      <li><strong>0–39 Fragile</strong> — green, but not safe. Tests can pass while the product is broken.</li>
+      <li><strong>40–74 Risky</strong> — mostly fine, with blind spots bugs can slip through.</li>
+      <li><strong>75–100 Trustworthy</strong> — green means green. Checks pin down real results.</li>
+    </ul>
+    <p class="muted">One honest test of any suite: break something on purpose —
+    a price, a calculation, a validation — and run the tests. If they stay
+    green, they were not protecting you. Like testing a smoke alarm with a match.</p>
+  </section>
+</div>
+<footer>Generated by Who Tests the Testers — ankitmistri.com · <a href="https://ankitmistri.com">ankitmistri.com</a></footer>
+</body>
+</html>

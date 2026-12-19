@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mutations>
+  <mutation detected="false" status="SURVIVED">
+    <sourceFile>PaymentService.java</sourceFile>
+    <mutatedClass>com.example.checkout.PaymentService</mutatedClass>
+    <lineNumber>42</lineNumber>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.MathMutator</mutator>
+  </mutation>
+  <mutation detected="true" status="KILLED">
+    <sourceFile>PaymentService.java</sourceFile>
+    <mutatedClass>com.example.checkout.PaymentService</mutatedClass>
+    <lineNumber>55</lineNumber>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator</mutator>
+  </mutation>
+  <mutation detected="false" status="NO_COVERAGE">
+    <sourceFile>SearchService.java</sourceFile>
+    <mutatedClass>com.example.SearchService</mutatedClass>
+    <lineNumber>18</lineNumber>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator</mutator>
+  </mutation>
+</mutations>

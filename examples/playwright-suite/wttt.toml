@@ -1,0 +1,17 @@
+# Example wttt config — picked up automatically when you scan this folder.
+# Everything is optional; command-line flags win over this file.
+
+# Folders/files to leave out of the scan (globs, relative to this folder).
+ignore = ["legacy/**"]
+
+# Default CI gate: `wttt scan .` fails if the score drops below this.
+# (Left unset here so the example scan stays green; try 60 in your suite.)
+# fail_under = 60
+
+# Words that mark a file as "needs human eyes" in the report.
+risk_keywords = ["payment", "checkout", "auth", "login", "password", "billing", "invoice", "data"]
+
+# Score bands (defaults shown).
+[bands]
+risky = 40
+trustworthy = 75
