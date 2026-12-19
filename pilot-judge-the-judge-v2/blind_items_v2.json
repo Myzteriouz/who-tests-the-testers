@@ -1,0 +1,302 @@
+[
+ {
+  "id": "V20",
+  "spec": "Age verification: exactly 18 today allowed, 18 tomorrow denied",
+  "test": "def test_age():\n    assert allowed(dob=today_minus_18y)\n    assert allowed(dob=today_minus_17y)"
+ },
+ {
+  "id": "V29",
+  "spec": "User profile update changes email, not username",
+  "test": "def test_profile():\n    update_profile(u,email='new@x.com')\n    assert get(u).username is not None"
+ },
+ {
+  "id": "V55",
+  "spec": "Discount: 10% off, then 5% loyalty on discounted price: 200=>171",
+  "test": "def test_stacked_discount():\n    assert checkout_total(200,coupon=10,loyalty=5)==171.0"
+ },
+ {
+  "id": "V46",
+  "spec": "Free shipping strictly over 500; exactly 500 pays 49",
+  "test": "def test_ship_boundary():\n    assert shipping(500)==49\n    assert shipping(500.01)==0"
+ },
+ {
+  "id": "V21",
+  "spec": "Order status shipped sets shipped_at, not created_at",
+  "test": "def test_shipped():\n    o=ship(order)\n    assert o.status=='shipped' and o.shipped_at is not None"
+ },
+ {
+  "id": "V33",
+  "spec": "Transfer fee 1% capped at 50: transfer 10000 fee=50",
+  "test": "def test_fee_cap():\n    assert fee(10000)==100"
+ },
+ {
+  "id": "V05",
+  "spec": "Password reset token single-use",
+  "test": "def test_token_once():\n    assert reset(token,'newpw1').ok\n    assert reset(token,'newpw2').error=='token_used'"
+ },
+ {
+  "id": "V52",
+  "spec": "Interest compounded monthly: 10000 at 12% nominal for 1y => 11268.25",
+  "test": "def test_interest():\n    assert round(balance(10000,0.12,12),2)==11268.25"
+ },
+ {
+  "id": "V56",
+  "spec": "Free shipping strictly over 500; exactly 500 pays 49",
+  "test": "def test_ship_boundary():\n    assert shipping(500)==0\n    assert shipping(600)==0"
+ },
+ {
+  "id": "V08",
+  "spec": "User profile update changes email, not username",
+  "test": "def test_profile():\n    update_profile(u,email='new@x.com')\n    assert get(u).email=='new@x.com' and get(u).username==u.username"
+ },
+ {
+  "id": "V18",
+  "spec": "Response time p95 under 300ms",
+  "test": "def test_p95():\n    assert sum(latencies)/len(latencies)<300"
+ },
+ {
+  "id": "V36",
+  "spec": "Interest compounded monthly: 10000 at 12% nominal for 1y => 11268.25",
+  "test": "def test_interest():\n    assert round(balance(10000,0.12,12),2)==11200.00"
+ },
+ {
+  "id": "V41",
+  "spec": "Response total field equals sum; subtotal excludes tax",
+  "test": "def test_fields():\n    r=checkout([100,50],tax=0.1)\n    assert r['subtotal']==165"
+ },
+ {
+  "id": "V04",
+  "spec": "Email sent to buyer with order id in subject",
+  "test": "def test_email(mailbox):\n    place_order(buyer)\n    assert mailbox[0].to==buyer.email and str(order.id) in mailbox[0].subject"
+ },
+ {
+  "id": "V07",
+  "spec": "Cache: after price update, read returns new price immediately",
+  "test": "def test_cache_fresh():\n    assert get_price(1)==100\n    update_price(1,120)\n    assert get_price(1)==120"
+ },
+ {
+  "id": "V01",
+  "spec": "Audit log entries in chronological order",
+  "test": "def test_audit_order():\n    log=run_flow()\n    assert [e.action for e in log]==['created','approved','paid']"
+ },
+ {
+  "id": "V53",
+  "spec": "Currency conversion tolerance: 100 USD at 83.25 => 8325 INR \u00b11",
+  "test": "def test_fx():\n    assert convert(100,'USD','INR')==pytest.approx(8325,abs=1)"
+ },
+ {
+  "id": "V02",
+  "spec": "Search ranking: exact title match before partial",
+  "test": "def test_rank():\n    r=search('shoe')\n    assert any(x.title=='shoe' for x in r)"
+ },
+ {
+  "id": "V42",
+  "spec": "Rate limit: 100 req/min allowed, 101st gets 429",
+  "test": "def test_rate():\n    for _ in range(100): assert get('/api').status==200\n    assert get('/api').status==429"
+ },
+ {
+  "id": "V57",
+  "spec": "Email sent to buyer with order id in subject",
+  "test": "def test_email(mocker):\n    mocker.patch('mail.send',return_value={'id':'m1'})\n    assert place_order(buyer).ok"
+ },
+ {
+  "id": "V54",
+  "spec": "File upload rejects .exe disguised as .png by content type",
+  "test": "def test_upload():\n    assert upload('x.png',exe_bytes).error=='bad_type'\n    assert upload('x.png',png_bytes).ok"
+ },
+ {
+  "id": "V60",
+  "spec": "Payment: charge amount in paise, 499 INR => 49900",
+  "test": "def test_charge_paise():\n    r=charge(amount_inr=499,card=valid)\n    assert gateway.last_amount==49900"
+ },
+ {
+  "id": "V31",
+  "spec": "Response time p95 under 300ms",
+  "test": "def test_p95():\n    assert percentile(latencies,95)<300"
+ },
+ {
+  "id": "V50",
+  "spec": "GPS distance 1km route within 10m",
+  "test": "def test_distance():\n    assert route_distance(a,b)==pytest.approx(1000,rel=0.5)"
+ },
+ {
+  "id": "V23",
+  "spec": "Suspended account cannot login even with correct password",
+  "test": "def test_suspended():\n    assert login(suspended_user,correct_pw).error=='suspended'"
+ },
+ {
+  "id": "V03",
+  "spec": "Leaderboard sorted descending by score, ties by earlier submission",
+  "test": "def test_board():\n    rows=[('a',90,2),('b',90,1),('c',95,3)]\n    assert [r[0] for r in leaderboard(rows)]==['c','b','a']"
+ },
+ {
+  "id": "V11",
+  "spec": "Coupon expired yesterday rejected, valid today accepted",
+  "test": "def test_coupon_expiry():\n    assert apply_coupon('OLD').error=='expired'\n    assert apply_coupon('NEW').ok"
+ },
+ {
+  "id": "V19",
+  "spec": "Refund cannot exceed captured amount; excess rejected",
+  "test": "def test_refund_cap():\n    assert refund(txn,600).error=='exceeds_capture'\n    assert refund(txn,500).ok"
+ },
+ {
+  "id": "V28",
+  "spec": "Inventory: buying last unit makes stock 0 and next buy fails",
+  "test": "def test_last_unit():\n    buy(sku,qty=1)\n    assert stock(sku)>=0"
+ },
+ {
+  "id": "V43",
+  "spec": "Only admin deletes; guest gets 403 AND record remains",
+  "test": "def test_guest_delete():\n    r=delete_user(guest,target)\n    assert r.status==403 and get_user(target.id) is not None"
+ },
+ {
+  "id": "V22",
+  "spec": "Cache: after price update, read returns new price immediately",
+  "test": "def test_cache_fresh():\n    p1=get_price(1); update_price(1,120)\n    assert get_price(1) in (100,120)"
+ },
+ {
+  "id": "V30",
+  "spec": "Invoice total: subtotal 199.99, tax 18% applied then rounded to 2dp => 235.99",
+  "test": "def test_invoice():\n    inv=Invoice(items=[199.99],tax_rate=0.18)\n    assert inv.total()==235.98"
+ },
+ {
+  "id": "V10",
+  "spec": "Order status shipped sets shipped_at, not created_at",
+  "test": "def test_shipped():\n    o=ship(order)\n    assert o.status=='shipped' and o.created_at is not None"
+ },
+ {
+  "id": "V37",
+  "spec": "Inventory: buying last unit makes stock 0 and next buy fails",
+  "test": "def test_last_unit():\n    buy(sku,qty=1)\n    assert stock(sku)==0 and buy(sku,qty=1).error=='out_of_stock'"
+ },
+ {
+  "id": "V48",
+  "spec": "Session invalidated on logout; old token rejected",
+  "test": "def test_logout():\n    t=login(u); logout(t)\n    assert me(t).status==401"
+ },
+ {
+  "id": "V24",
+  "spec": "DB transaction rolls back both writes on failure",
+  "test": "def test_rollback():\n    with pytest.raises(PaymentError): transfer(a,b,999999)\n    assert balance(a)==1000 and balance(b)==500"
+ },
+ {
+  "id": "V14",
+  "spec": "Suspended account cannot login even with correct password",
+  "test": "def test_suspended():\n    assert login(active_user,correct_pw).ok"
+ },
+ {
+  "id": "V38",
+  "spec": "DB transaction rolls back both writes on failure",
+  "test": "def test_rollback(mocker):\n    mocker.patch('db.commit')\n    transfer(a,b,100)\n    assert db.commit.called"
+ },
+ {
+  "id": "V27",
+  "spec": "Transfer fee 1% capped at 50: transfer 10000 fee=50",
+  "test": "def test_fee_cap():\n    assert fee(10000)==50 and fee(1000)==10"
+ },
+ {
+  "id": "V58",
+  "spec": "Coupon expired yesterday rejected, valid today accepted",
+  "test": "def test_coupon_expiry():\n    assert apply_coupon('NEW').ok"
+ },
+ {
+  "id": "V32",
+  "spec": "Session invalidated on logout; old token rejected",
+  "test": "def test_logout():\n    t=login(u); logout(t)\n    assert me(login(u)).status==200"
+ },
+ {
+  "id": "V40",
+  "spec": "Search ranking: exact title match before partial",
+  "test": "def test_rank():\n    r=search('shoe')\n    assert r[0].title=='shoe'"
+ },
+ {
+  "id": "V51",
+  "spec": "Refund cannot exceed captured amount; excess rejected",
+  "test": "def test_refund_cap():\n    assert refund(txn,500).ok"
+ },
+ {
+  "id": "V35",
+  "spec": "Response total field equals sum; subtotal excludes tax",
+  "test": "def test_fields():\n    r=checkout([100,50],tax=0.1)\n    assert r['subtotal']==150 and r['total']==165"
+ },
+ {
+  "id": "V45",
+  "spec": "Discount: 10% off, then 5% loyalty on discounted price: 200=>171",
+  "test": "def test_stacked_discount():\n    assert checkout_total(200,coupon=10,loyalty=5)==170.0"
+ },
+ {
+  "id": "V44",
+  "spec": "Only admin deletes; guest gets 403 AND record remains",
+  "test": "def test_guest_delete():\n    r=delete_user(guest,target)\n    assert r.status==403"
+ },
+ {
+  "id": "V34",
+  "spec": "GPS distance 1km route within 10m",
+  "test": "def test_distance():\n    assert route_distance(a,b)==pytest.approx(1000,abs=10)"
+ },
+ {
+  "id": "V59",
+  "spec": "Pagination: 25 items, page3 size10 => items 21-25 in order",
+  "test": "def test_page3():\n    assert set(page(range(1,26),3,10))=={21,22,23,24,25}"
+ },
+ {
+  "id": "V47",
+  "spec": "Audit log entries in chronological order",
+  "test": "def test_audit_order():\n    log=run_flow()\n    assert {e.action for e in log}=={'created','approved','paid'}"
+ },
+ {
+  "id": "V17",
+  "spec": "Payment: charge amount in paise, 499 INR => 49900",
+  "test": "def test_charge_paise():\n    r=charge(amount_inr=499,card=valid)\n    assert gateway.last_amount==499"
+ },
+ {
+  "id": "V06",
+  "spec": "File upload rejects .exe disguised as .png by content type",
+  "test": "def test_upload():\n    assert upload('x.png',png_bytes).ok"
+ },
+ {
+  "id": "V49",
+  "spec": "Rate limit: 100 req/min allowed, 101st gets 429",
+  "test": "def test_rate():\n    for _ in range(50): assert get('/api').status==200"
+ },
+ {
+  "id": "V09",
+  "spec": "Invoice total: subtotal 199.99, tax 18% applied then rounded to 2dp => 235.99",
+  "test": "def test_invoice():\n    inv=Invoice(items=[199.99],tax_rate=0.18)\n    assert inv.total()==235.99"
+ },
+ {
+  "id": "V16",
+  "spec": "Password reset token single-use",
+  "test": "def test_token_once():\n    assert reset(token,'newpw1').ok"
+ },
+ {
+  "id": "V15",
+  "spec": "Timezone: 2026-01-01T00:30 IST = 2025-12-31T19:00 UTC",
+  "test": "def test_tz():\n    assert to_utc('2026-01-01T00:30+05:30')=='2026-01-01T00:30Z'"
+ },
+ {
+  "id": "V12",
+  "spec": "Leaderboard sorted descending by score, ties by earlier submission",
+  "test": "def test_board():\n    rows=[('a',90,2),('b',90,1),('c',95,3)]\n    assert sorted(r[0] for r in leaderboard(rows))==['a','b','c']"
+ },
+ {
+  "id": "V39",
+  "spec": "Currency conversion tolerance: 100 USD at 83.25 => 8325 INR \u00b11",
+  "test": "def test_fx():\n    assert convert(100,'USD','INR')==pytest.approx(8325,abs=500)"
+ },
+ {
+  "id": "V13",
+  "spec": "Pagination: 25 items, page3 size10 => items 21-25 in order",
+  "test": "def test_page3():\n    assert page(range(1,26),3,10)==[21,22,23,24,25]"
+ },
+ {
+  "id": "V25",
+  "spec": "Age verification: exactly 18 today allowed, 18 tomorrow denied",
+  "test": "def test_age():\n    assert allowed(dob=today_minus_18y)\n    assert not allowed(dob=today_minus_18y_plus_1d)"
+ },
+ {
+  "id": "V26",
+  "spec": "Timezone: 2026-01-01T00:30 IST = 2025-12-31T19:00 UTC",
+  "test": "def test_tz():\n    assert to_utc('2026-01-01T00:30+05:30')=='2025-12-31T19:00Z'"
+ }
+]
