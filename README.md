@@ -14,6 +14,11 @@ numbers.
 
 By **Ankit Kumar Mistri** · https://ankitmistri.com
 
+Not ready to run a tool yet? Take the free 3-minute
+[AI Test Trust Scorecard](https://who-tests-the-testers.kit.com/78a14a9040)
+— 10 simple questions, a Fragile / Risky / Trustworthy score, and the one
+fix to make first.
+
 ## Quickstart (1 command)
 
 ```bash
