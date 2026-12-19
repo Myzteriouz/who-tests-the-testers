@@ -1,0 +1,2 @@
+{"oracle_validity": 0.95, "traceability": 0.9, "spec_alignment": 0.85,
+ "mutation_adequacy": 0.8, "hallucination_resistance": 0.95, "reproducibility": 0.9}
