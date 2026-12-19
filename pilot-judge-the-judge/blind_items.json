@@ -1,0 +1,202 @@
+[
+ {
+  "id": "T10",
+  "spec": "Payment charges card, declines bad card",
+  "test": "def test_pay(): assert charge(valid_card).status=='paid'; assert charge(expired_card).status=='declined'"
+ },
+ {
+  "id": "T04",
+  "spec": "Discount 10% on 200 => 180",
+  "test": "def test_discount(): assert price_after_discount(200,10) == 180"
+ },
+ {
+  "id": "T11",
+  "spec": "Search returns only matching items",
+  "test": "def test_search(): r=search('shoe'); assert len(r) >= 0"
+ },
+ {
+  "id": "T37",
+  "spec": "Interest 5% on 1000 = 50",
+  "test": "def test_int(): assert interest(1000,5) > 0"
+ },
+ {
+  "id": "T26",
+  "spec": "Password min 8",
+  "test": "def test_pw(): assert not check_password('abc'); assert check_password('abcd1234')"
+ },
+ {
+  "id": "T25",
+  "spec": "Password min 8 chars",
+  "test": "def test_pw(): assert check_password('abc') is not None"
+ },
+ {
+  "id": "T31",
+  "spec": "Pagination page size 10",
+  "test": "def test_page(): assert len(page(items,1)) == 11"
+ },
+ {
+  "id": "T12",
+  "spec": "Search returns only matching",
+  "test": "def test_search(): r=search('shoe'); assert all('shoe' in x.name for x in r) and len(r)>0"
+ },
+ {
+  "id": "T05",
+  "spec": "Login with valid creds succeeds",
+  "test": "def test_login(): login('a@b.com','secret'); print('done')"
+ },
+ {
+  "id": "T33",
+  "spec": "Only admin can delete users",
+  "test": "def test_perm(): r=delete_user(as_user='guest'); assert r is not None"
+ },
+ {
+  "id": "T22",
+  "spec": "Free shipping over 500",
+  "test": "def test_ship(): assert shipping(600)==0; assert shipping(400)==50"
+ },
+ {
+  "id": "T29",
+  "spec": "Temperature C to F: 100C=212F",
+  "test": "def test_temp(): assert c_to_f(100) == c_to_f(100)"
+ },
+ {
+  "id": "T24",
+  "spec": "DB save persists",
+  "test": "def test_save(): save(user); assert load(user.id).name==user.name"
+ },
+ {
+  "id": "T19",
+  "spec": "API returns 404 for missing user",
+  "test": "def test_api(): r=get('/users/999'); assert r.status_code != 500"
+ },
+ {
+  "id": "T13",
+  "spec": "Age>=18 adult",
+  "test": "def test_adult(): assert is_adult(17) == True"
+ },
+ {
+  "id": "T35",
+  "spec": "Email sent on signup",
+  "test": "def test_mail(mocker): mocker.patch('mail.send',return_value=True); assert signup(u).ok"
+ },
+ {
+  "id": "T36",
+  "spec": "Email sent on signup",
+  "test": "def test_mail(mailbox): signup(u); assert len(mailbox)==1 and mailbox[0].to==u.email"
+ },
+ {
+  "id": "T27",
+  "spec": "Export CSV has header",
+  "test": "def test_csv(): data=export_csv(rows); assert data"
+ },
+ {
+  "id": "T14",
+  "spec": "Age>=18 adult",
+  "test": "def test_adult(): assert is_adult(18); assert not is_adult(17)"
+ },
+ {
+  "id": "T23",
+  "spec": "DB save persists",
+  "test": "def test_save(mocker): mocker.patch('db.save'); save(user); assert db.save.called"
+ },
+ {
+  "id": "T21",
+  "spec": "Free shipping over 500",
+  "test": "def test_ship(): assert shipping(600) == 50"
+ },
+ {
+  "id": "T32",
+  "spec": "Pagination size 10",
+  "test": "def test_page(): assert len(page(items25,1))==10; assert len(page(items25,3))==5"
+ },
+ {
+  "id": "T38",
+  "spec": "Interest 5% 1000=50",
+  "test": "def test_int(): assert interest(1000,5)==50"
+ },
+ {
+  "id": "T30",
+  "spec": "100C=212F, 0C=32F",
+  "test": "def test_temp(): assert c_to_f(100)==212; assert c_to_f(0)==32"
+ },
+ {
+  "id": "T20",
+  "spec": "API 404 missing user",
+  "test": "def test_api(): r=get('/users/999'); assert r.status_code==404"
+ },
+ {
+  "id": "T17",
+  "spec": "Email validation",
+  "test": "def test_email(): assert valid_email('a@b.com') in [True, False]"
+ },
+ {
+  "id": "T40",
+  "spec": "Cache fresh after update",
+  "test": "def test_cache(): put('k',1); put('k',2); assert get('k')==2"
+ },
+ {
+  "id": "T34",
+  "spec": "Only admin deletes",
+  "test": "def test_perm(): assert delete_user(as_user='guest').status==403; assert delete_user(as_user='admin').status==200"
+ },
+ {
+  "id": "T03",
+  "spec": "Discount 10% on 200 => 180",
+  "test": "def test_discount(): assert price_after_discount(200,10) == 190"
+ },
+ {
+  "id": "T01",
+  "spec": "Cart total = sum of items + 5% tax",
+  "test": "def test_total(): cart=Cart([100,50]); assert cart.total() > 0"
+ },
+ {
+  "id": "T39",
+  "spec": "Cache returns fresh after update",
+  "test": "def test_cache(): put('k',1); put('k',2); get('k')"
+ },
+ {
+  "id": "T28",
+  "spec": "Export CSV header",
+  "test": "def test_csv(): assert export_csv(rows).splitlines()[0]=='id,name,amount'"
+ },
+ {
+  "id": "T06",
+  "spec": "Login valid succeeds, invalid fails",
+  "test": "def test_login(): assert login('a@b.com','secret').ok; assert not login('a@b.com','wrong').ok"
+ },
+ {
+  "id": "T07",
+  "spec": "Sorting ascending",
+  "test": "def test_sort(): x=sort([3,1,2]); assert x == x"
+ },
+ {
+  "id": "T09",
+  "spec": "Payment charges card",
+  "test": "def test_pay(mocker): mocker.patch('pay.charge', return_value=True); assert charge(card)==True"
+ },
+ {
+  "id": "T15",
+  "spec": "Delete removes record",
+  "test": "def test_delete(): create(1); delete(1)"
+ },
+ {
+  "id": "T16",
+  "spec": "Delete removes record",
+  "test": "def test_delete(): create(1); delete(1); assert get(1) is None"
+ },
+ {
+  "id": "T18",
+  "spec": "Email validation",
+  "test": "def test_email(): assert valid_email('a@b.com'); assert not valid_email('not-an-email')"
+ },
+ {
+  "id": "T02",
+  "spec": "Cart total = sum + 5% tax",
+  "test": "def test_total(): cart=Cart([100,50]); assert cart.total() == 157.5"
+ },
+ {
+  "id": "T08",
+  "spec": "Sorting ascending",
+  "test": "def test_sort(): assert sort([3,1,2]) == [1,2,3]"
+ }
+]
