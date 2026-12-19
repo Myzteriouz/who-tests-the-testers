@@ -1,0 +1,5 @@
+[
+  {"test_id": "checkout", "healed": true, "passes_on_broken": false, "passes_on_fixed": true},
+  {"test_id": "pay-button", "healed": true, "passes_on_broken": true, "passes_on_fixed": true},
+  {"test_id": "login", "healed": true, "passes_on_broken": false, "passes_on_fixed": true, "assertion_changed": true}
+]
