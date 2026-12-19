@@ -17,7 +17,8 @@ By **Ankit Kumar Mistri** · https://ankitmistri.com
 ## Quickstart (1 command)
 
 ```bash
-pip install who-tests-the-testers   # or: pip install -e . from a clone
+pip install git+https://github.com/Myzteriouz/who-tests-the-testers.git
+# (PyPI release coming; or: pip install -e . from a clone)
 wttt scan tests/
 ```
 
@@ -295,7 +296,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install who-tests-the-testers
+      - run: pip install git+https://github.com/Myzteriouz/who-tests-the-testers.git
       - run: wttt scan tests/ --fail-under 60
 ```
 
@@ -318,7 +319,7 @@ Or catch it before the commit, with pre-commit:
 ```yaml
 repos:
   - repo: https://github.com/Myzteriouz/who-tests-the-testers
-    rev: v0.5.0
+    rev: v0.6.0
     hooks:
       - id: wttt-scan
         args: [--fail-under, "60"]
@@ -329,7 +330,7 @@ Prefer a comment over a gate? Post the changed-files report on the PR:
 ```yaml
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - run: pip install who-tests-the-testers
+      - run: pip install git+https://github.com/Myzteriouz/who-tests-the-testers.git
       - run: wttt scan tests/ --changed-base origin/main
                --format pr-comment > comment.md
       - run: gh pr comment ${{ github.event.pull_request.number }}

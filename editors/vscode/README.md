@@ -15,7 +15,8 @@ anywhere.
 
 1. Install the scanner:
    ```bash
-   pip install who-tests-the-testers   # or: pip install -e . from a clone
+   pip install git+https://github.com/Myzteriouz/who-tests-the-testers.git
+# (PyPI release coming; or: pip install -e . from a clone)
    ```
 2. Open this folder (`editors/vscode`) in VS Code and press **F5**
    (Run Extension). A new VS Code window opens with the extension loaded.
